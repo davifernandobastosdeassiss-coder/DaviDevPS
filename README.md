@@ -1,83 +1,37 @@
-# PSTORE2 — Loja de Jogos e Apps para PlayStation 2
 
-**PSTORE2** é uma solução para o PlayStation 2 que permite baixar e instalar jogos e aplicativos homebrew diretamente pelo console — sem precisar tirar o pendrive ou HD da máquina toda vez que quiser adicionar algo novo.
-
-![Versão Atual](https://img.shields.io/badge/vers%C3%A3o-1.2-brightgreen)
+![Versão Atual](https://img.shields.io/badge/vers%C3%A3o-1.0-brightgreen)
 ![Platform](https://img.shields.io/badge/plataforma-PS2-blue)
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+![Status](https://img.shields.io/badge/status-em%20Terminada-yellow)
 
----
-
-## 🚀 Sobre o Projeto
-
-O PSTORE2 nasceu para simplificar a vida de quem usa **OPL (Open PS2 Loader)**: em vez de transferir arquivos manualmente pelo PC, você navega, escolhe e baixa direto do próprio console, com uma interface pensada para ser rápida e intuitiva mesmo no controle.
-
----
-
-## ⚙️ Requisitos
-
-Antes de instalar, confira se o seu console atende a estes pontos:
-
-- **Desbloqueio**: o PS2 precisa ter algum tipo de desbloqueio capaz de executar arquivos `.elf`.
-- **Rede**: cabo Ethernet conectado ao console é obrigatório — o app depende de conexão com a internet para baixar os arquivos.
-- **Armazenamento**: um pendrive ou HD formatado e reconhecido pelo PS2.
-
----
-
-- **Downloads reais pela rede** — conexão HTTP de verdade, com barra de progresso, velocidade estimada e tratamento de erro visível na tela (sem travar ou voltar ao menu sem explicação).
-- **8 temas visuais** — Escuro, Claro, Azul PS2, Verde Matrix, Roxo, Laranja, Cinza e Vermelho.
-- **Sistema de perfil** — nome de usuário, nível, experiência, histórico e lista de jogos recentes.
-- **Busca aprimorada** — por texto no título ou por letra inicial.
-- **Gerenciador de arquivos embutido** — navegação, copiar, mover, renomear, excluir e criar pastas direto do menu.
-- **Aba de notícias** — novidades de cada versão exibidas dentro do próprio app.
-- **Configurações expandidas** — drive padrão de instalação, conexões paralelas, exibição de FPS/relógio/memória, e mais.
-
----
-
-## 📋 Funcionalidades
-
-- **Interface intuitiva** — navegação simples entre jogos e apps.
-- **Barra de progresso** — acompanhamento em tempo real do download.
-- **Gestão direta** — extração e cópia de arquivos direto para o dispositivo de armazenamento.
-- **Segurança** — limite de 10 downloads diários por usuário, para evitar sobrecarga no servidor.
-- **Controles rápidos** — suporte a login e atalhos (ex: R1 para sair do aplicativo).
-
----
-
-## 📥 Como Instalar
-
-1. Baixe a versão mais recente do projeto.
-2. Copie a pasta do release para a raiz do seu pendrive ou HD.
-3. Abra o **wLaunchELF** (ou seu gerenciador de homebrew preferido) e execute o `.elf` do PSTORE2.
-
----
-
-## 🎮 Como Utilizar
-
-1. Ao abrir o app, insira seus dados de login e pressione **Triângulo** para confirmar.
-2. Navegue pelos títulos usando o direcional.
-3. Pressione **X** para iniciar o download do jogo desejado.
-4. Ao final do download, pressione **Seta para a Direita** para copiar o arquivo para o seu dispositivo de armazenamento.
-
----
-
-## 🚧 Status do Projeto
-
-O PSTORE2 está atualmente na **versão 1.2**, em desenvolvimento ativo. O download de jogos e aplicativos já está funcional; e eu sigo trabalhando em estabilidade, expansão do catálogo e otimizações para diferentes ambientes (emulador e hardware real).
-
----
-
-## 🗓️ O que esperar na próxima versão
-
-- **Catálogo expandido** — mais de 100 títulos clássicos disponíveis (Black, Call of Duty, e outros).
-- **Menu de Homebrews** — seção dedicada para baixar ferramentas como o OPL.
-- **Downloads paralelos** — múltiplas conexões simultâneas.
-- **Customização adicional** — suporte completo a múltiplos idiomas.
-
----
-
-## 🤝 Contribuindo
-
-Contribuições são muito bem-vindas! Se você é desenvolvedor ou usuário e quer ajudar o PSTORE2 a crescer, abra uma [Issue](../../issues) ou envie um [Pull Request](../../pulls).
-
-ATENÇÃO, O PROJETO NÃO É OPEN SOURCE
+Personalização
+A aba Config concentra tudo que o usuário pode ajustar: idioma (português, inglês e espanhol), cinco temas de cor (azul, vermelho, verde, rosa e roxo), volume e sons de navegação, drive de instalação, partes e conexões dos downloads, desligar o console após baixar, perfil, sobre, verificação de atualizações e os créditos.
+Por dentro da loja
+A PStore2 é um único executável (ELF) em C, compilado com o PS2SDK. A parte gráfica usa o gsKit para falar com o Graphics Synthesizer; a interface inteira é montada com retângulos, degradê e uma fonte própria, o que deixa o programa leve e fácil de trocar de tema. A tela de abertura também é desenhada só com código, sem texturas, para não gastar memória de vídeo.
+Para conversar com o mundo, ela embute os módulos de rede, USB, HD e som do PS2 (smap, ps2ip, usbd, fileXio, audsrv e companhia) dentro do próprio ELF. Por cima disso ficam o cliente HTTP/HTTPS, com TLS pelo Mbed TLS, o cliente IRC e o verificador de atualizações.
+Capas rápidas
+As capas dos jogos ficam no pendrive e são carregadas por uma thread de segundo plano, para a navegação nunca travar. A última rodada de otimização mudou bastante o comportamento:
+• um cache na memória guarda até 24 capas já carregadas, então voltar a uma página já vista é instantâneo;
+• pedidos de capas que saíram da tela são cancelados, e a fila atende primeiro o que está visível;
+• a próxima página começa a carregar antes de o usuário chegar nela;
+• o arquivo da capa é lido de uma vez do pendrive, e a conversão de PNG evita contas lentas para o processador do PS2;
+• as capas funcionam melhor com no máximo 256 pixels no lado maior, e as ferramentas do projeto já geram nesse tamanho.
+Interface renovada
+A tela inicial e a de configurações ganharam um visual mais sóbrio: painéis planos, seleção na cor do tema, títulos de seção limpos, paginação no cabeçalho e textos que seguem o idioma escolhido.
+Quem fez
+A PStore2 é obra de duas pessoas, e cada uma cuidou de uma parte bem definida.
+Pessoa
+O que fez
+DaviDevPS
+Interface, rede, esqueleto da loja, configurações, jogos e capas dos jogos
+Anthony
+Interface, artes, correção de bugs
+A interface foi feita pelos dois. O Davi montou a base do programa (o esqueleto da loja), a parte de rede, as configurações e o catálogo com as capas. O Anthony levantou as artes que dão identidade ao visual e foi quem caçou e corrigiu os bugs que apareciam nos testes.
+O projeto também se apoia em trabalho aberto da comunidade: PS2SDK e PS2DEV, gsKit, libpng e zlib, Mbed TLS, ps2ip e netman, o PCSX2 GameIndex (lista de jogos e códigos) e o repositório xlenore/ps2-covers (capas).
+Aviso legal e próximos passos
+A PStore2 é um projeto independente de fãs, sem vínculo com a Sony. PlayStation e PS2 são marcas da Sony Interactive Entertainment, e as demais marcas pertencem aos seus donos. A loja é uma ferramenta: os links de download são configurados pelo usuário, e cada pessoa é responsável por usar apenas conteúdos que tem o direito de ter, como homebrews livres e cópias dos seus próprios jogos.
+O que vem por aí:
+• um navegador mais completo, com o plano técnico já escrito para portar o NetSurf para o PS2 (ainda não integrado);
+• mais homebrews e mais capas no catálogo, com a lista crescendo a cada atualização pelo GitHub;
+• mais polimento visual nas outras abas, seguindo o que foi feito na tela inicial;
+• mais idiomas e mais temas, se a comunidade pedir.
+Se você chegou até aqui, o recado é simples: a PStore2 existe porque o PS2 ainda merece um lugar bonito para chamar de seu.
