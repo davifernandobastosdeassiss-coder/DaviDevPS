@@ -1,7 +1,7 @@
 
 ![Versão Atual](https://img.shields.io/badge/vers%C3%A3o-1.0-brightgreen)
 ![Platform](https://img.shields.io/badge/plataforma-PS2-blue)
-![Status](https://img.shields.io/badge/status-em%20Terminada-yellow)
+![Status](https://img.shields.io/badge/status-%20Terminada-yellow)
 
 Personalização
 A aba Config concentra tudo que o usuário pode ajustar: idioma (português, inglês e espanhol), cinco temas de cor (azul, vermelho, verde, rosa e roxo), volume e sons de navegação, drive de instalação, partes e conexões dos downloads, desligar o console após baixar, perfil, sobre, verificação de atualizações e os créditos.
